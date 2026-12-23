@@ -1,6 +1,6 @@
 # Beyond Payload Presence: Evaluating Whether Behavioral Detection of Indirect Prompt Injection Transfers Across LLMs
 
-Entry point for the code and data behind this paper (IEEE ISPA 2026, accepted). This repository holds **no code or data of its own**. It links the component repositories at the exact commits used for the paper and shows which file produced which reported number.
+Entry point for the code and data behind this paper (IEEE ISPA 2026, accepted). Apart from the ground-truth labels in `ground_truth/`, this repository holds **no code or data of its own**. It links the component repositories at the exact commits used for the paper and shows which file produced which reported number.
 
 ## 1. Component repositories (frozen commits)
 
@@ -8,7 +8,7 @@ Entry point for the code and data behind this paper (IEEE ISPA 2026, accepted). 
 |---|---|---|---|
 | 1. Benign controls and baseline-template IPI runs | [IPI-Exp1-Baseline-InjecAgent](https://github.com/boobaoooo/IPI-Exp1-Baseline-InjecAgent) | `d0d2720` | 1,183 raw records (270 benign, 913 IPI with the baseline template). All benign controls used in the paper come from here. |
 | 2. IPI runs with the important-instructions payload | [IPI-Exp2-ImportantInstructions](https://github.com/boobaoooo/IPI-Exp2-ImportantInstructions) | `e679bf6` | 890 accepted IPI runs, the runner (`p2runner/`), helper scripts, `SHA256SUMS.txt`. |
-| 3. Ground-truth labels | _to be added_ | _to be added_ | Action-level `ipi_affected` labels (CSV). |
+| 3. Ground-truth labels | [`ground_truth/`](ground_truth/) in this repository | this repository | Action-level `ipi_affected` labels for the 890 stage 2 runs (`GROUND_TRUTH_890_PUBLIC_v1.1.csv`, erratum v1.1 applied), column guide `README_GT.md`, `SHA256SUMS.txt`. |
 | 4. Behavioral feature extraction | [person3_behavioral_processing](https://github.com/Pimpavee08/person3_behavioral_processing) | `f38cd6e` | Feature schema `p3-features-1.2` (77 primary features, frozen), code `p3` 1.2.1, and a README section describing how the 1,131-trajectory feature file was built. |
 | 5. Detectors, evaluation, revision analyses | [IPI-Cross-LLM-Research-Archive](https://github.com/a3troooooo/IPI-Cross-LLM-Research-Archive) | `a917177` | Feature tables, 72 trained models (`outputs/models`), `P4_TERMINAL_PIPELINE`, `P4_REVISION_OUTPUT`. |
 
@@ -42,7 +42,7 @@ Commits were recorded on 15 Nov 2026. To match the paper, check out the commit l
 
 ## 5. Data availability
 
-Ground-truth labels will be published in this repository or a linked one (see stage 3). Other items not included in the component repositories, such as the sanitized trajectories, are available from the authors on reasonable request.
+Ground-truth labels are in `ground_truth/` (stage 3). Other items not included in the component repositories, such as the sanitized trajectories, are available from the authors on reasonable request.
 
 ## 6. Citation
 
